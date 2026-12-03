@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareerPilot AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1128;--bg2:#111b3a;--card:#16224a;--bd:#243468;--tx:#e8edff;--mu:#93a1d0;--ac:#2f7bff;--ac2:#00d1ff;--ok:#22c55e;--wr:#f59e0b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+h1,h2,h3{margin:0 0 .5rem;line-height:1.2}a{color:var(--ac2)}
+.app{display:flex;min-height:100vh}
+nav{width:230px;background:var(--bg2);border-right:1px solid var(--bd);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto;flex:none}
+nav .logo{font-weight:800;font-size:18px;padding:4px 10px 14px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{display:block;padding:9px 12px;border-radius:10px;color:var(--mu);text-decoration:none;margin-bottom:2px}
+nav a:hover{background:var(--card);color:var(--tx)}nav a.on{background:linear-gradient(90deg,var(--ac),#1e57c9);color:#fff}
+main{flex:1;min-width:0;padding:24px;max-width:1100px;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;transition:transform .2s,border-color .2s}
+.card:hover{border-color:var(--ac)}.mod:hover{transform:translateY(-3px)}
+.btn{background:linear-gradient(90deg,var(--ac),#1e57c9);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer}
+.btn.g{background:transparent;border:1px solid var(--bd);color:var(--tx)}.btn.s{padding:5px 10px;font-size:13px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px;font:inherit;margin:4px 0 10px}
+label{font-size:13px;color:var(--mu)}
+.bar{height:8px;background:var(--bg);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .5s}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--bd);color:var(--mu);margin:2px 4px 2px 0}
+.mu{color:var(--mu)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.hero{text-align:center;padding:48px 16px;background:radial-gradient(circle at 50% 0,#1b3a8a55,transparent 60%)}
+.hero h1{font-size:clamp(28px,6vw,52px)}
+.tl{border-left:2px solid var(--bd);margin-left:8px;padding-left:16px}
+.tl label{display:block;color:var(--tx);font-size:15px;padding:4px 0;cursor:pointer}.tl input{width:auto;margin:0 8px 0 0}
+.chat{height:55vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px}
+.m{max-width:85%;padding:9px 13px;border-radius:14px;white-space:pre-wrap}.m.u{align-self:flex-end;background:var(--ac)}.m.b{background:var(--bg2);border:1px solid var(--bd)}
+.top{display:none}
+@media(max-width:760px){.app{flex-direction:column}nav{width:100%;height:auto;position:static;display:flex;overflow-x:auto;padding:8px}nav .logo{display:none}nav a{white-space:nowrap}main{padding:14px}}
+.res{background:#fff;color:#111;border-radius:10px;padding:20px;overflow-x:auto}.res h2{color:#0a1128;border-bottom:2px solid #2f7bff}.res p,.res li{color:#222}
+</style></head><body><div id="root"></div>
+<script>
+const C={
+"Full Stack Developer":{d:"Build complete web apps, from UI to database.",sk:["HTML & CSS","JavaScript","React","Node.js","SQL & Databases","Git & GitHub","REST APIs","Deployment"],pr:["Personal portfolio site","Task manager with auth","Real-time chat app","E-commerce store"],dom:"Web"},
+"Data Scientist":{d:"Turn data into insight with statistics and ML.",sk:["Python","Statistics","Pandas & NumPy","Data Visualization","SQL","Machine Learning","Feature Engineering","Storytelling"],pr:["EDA on public dataset","Sales forecasting","Customer churn model","Interactive dashboard"],dom:"Data"},
+"AI/ML Engineer":{d:"Design, train and ship intelligent systems.",sk:["Python","Linear Algebra","Scikit-learn","Deep Learning","PyTorch","NLP","MLOps","LLM Apps"],pr:["Digit classifier","Sentiment analyzer","Resume screener","RAG chatbot"],dom:"AI"},
+"Cybersecurity Analyst":{d:"Protect systems, find vulnerabilities, respond to threats.",sk:["Networking","Linux","Security Fundamentals","Cryptography","Web Security (OWASP)","SIEM Tools","Incident Response","Ethical Hacking"],pr:["Password strength checker","Network scanner","Vulnerable app lab write-up","Log analyzer"],dom:"Security"},
+"Cloud Engineer":{d:"Design and run scalable infrastructure.",sk:["Linux","Networking","AWS/Azure Basics","Docker","Kubernetes","CI/CD","Terraform","Monitoring"],pr:["Static site on cloud","Dockerized API","CI/CD pipeline","Infra as code stack"],dom:"Cloud"},
+"UI/UX Designer":{d:"Craft intuitive, beautiful digital experiences.",sk:["Design Principles","Figma","User Research","Wireframing","Prototyping","Accessibility","Design Systems","Case Studies"],pr:["App redesign case study","Design system","Landing page","Usability test report"],dom:"Design"}};
+const names=Object.keys(C);
+const Q=[["What do you enjoy most?",[["Building things people click on",0],["Finding patterns in numbers",1],["Teaching machines to think",2],["Breaking and securing systems",3]]],
+["Your ideal weekend project?",[["A web app",0],["A data analysis",1],["A chatbot",2],["A CTF challenge",3]]],
+["Which strength fits you?",[["Logical problem solving",0],["Curiosity about data",1],["Math and abstraction",2],["Attention to detail",3]]],
+["Preferred work style?",[["Visual, creative",5],["Infrastructure, systems",4],["Research, experiments",2],["Fast shipping",0]]],
+["Which tool excites you?",[["Figma",5],["Docker",4],["Jupyter",1],["Wireshark",3]]]];
+const OPP=[["HackNova 2026","Hackathon","Web","Open to all students","2026-12-20"],["CodeSprint Weekly","Competition","Any","Beginner friendly","2026-12-12"],["AI Innovation Challenge","Innovation","AI","UG & PG","2027-01-15"],["Cloud Study Jam","Workshop","Cloud","Open to all","2026-12-18"],["Hacktoberfest-style Open Source Sprint","Open Source","Web","Open to all","2027-01-05"],["CyberCTF Campus","Competition","Security","2nd year and above","2027-01-10"],["Data Viz Webinar","Webinar","Data","Open to all","2026-12-09"],["Women in Tech Community","Community","Any","Open to all","2027-03-01"],["Design Sprint Weekend","Hackathon","Design","Open to all","2027-01-22"]];
+const JOBS=[["Frontend Intern","PixelWorks","Hyderabad","Intern","React, JavaScript"],["Data Analyst Intern","InsightIQ","Remote","Intern","SQL, Python"],["ML Engineer Trainee","NeuralBay","Bengaluru","Fresher","Python, PyTorch"],["Backend Developer","CloudKart","Hyderabad","0-1 yrs","Node.js, SQL"],["Security Analyst Intern","SecureNet","Remote","Intern","Networking, Linux"],["Cloud Support Associate","SkyOps","Pune","Fresher","AWS, Linux"],["UI/UX Intern","DesignLoop","Remote","Intern","Figma, Research"],["Full Stack Developer","LaunchPad","Bengaluru","0-1 yrs","React, Node.js"]];
+const IQ=[["Tell me about yourself.","HR","Use present-past-future: current studies, key projects, what you want next."],["Explain the difference between let, const and var.","Tech","var is function-scoped and hoisted; let/const are block-scoped; const can’t be reassigned."],["What is a REST API?","Tech","An architecture where resources are accessed over HTTP using verbs like GET, POST, PUT, DELETE."],["Describe a challenge you overcame.","HR","Use STAR: Situation, Task, Action, Result. Quantify the result."],["What is the time complexity of binary search?","Tech","O(log n) because the search space halves each step."],["A train 120 m long passes a pole in 6 s. Speed?","Aptitude","120/6 = 20 m/s = 72 km/h."]];
+const LV=["Beginner","Intermediate","Advanced"];
+const RES={"HTML & CSS":["MDN Web Docs","https://developer.mozilla.org"],"Python":["CS50P","https://cs50.harvard.edu/python"]};
+const DEF={user:null,done:{},skills:{},projects:[],apps:{},resume:{name:"",email:"",edu:"",skills:"",proj:"",exp:""},chat:[],reg:{}};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("cp")||"{}"))}catch(e){S={...DEF}}
+const save=()=>{try{localStorage.setItem("cp",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=s=>document.querySelector(s);
+const goal=()=>S.user&&C[S.user.goal]?S.user.goal:names[0];
+const tasks=()=>{const sk=C[goal()].sk,t=[];sk.forEach((s,i)=>t.push({id:goal()+i,sem:"Semester "+(Math.floor(i/2)+1),txt:"Learn "+s,wk:i%2?"Month "+(Math.floor(i/2)+1)+" milestone":"Weekly goal"}));return t};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const rm=()=>{const t=tasks();return pct(t.filter(x=>S.done[x.id]).length,t.length)};
+const skp=()=>{const sk=C[goal()].sk;return pct(sk.filter(s=>S.skills[goal()+s]).length,sk.length)};
+const prp=()=>S.projects.length?Math.round(S.projects.reduce((a,p)=>a+p.p,0)/S.projects.length):0;
+const ready=()=>Math.round(rm()*.4+skp()*.3+prp()*.15+Math.min(Object.keys(S.apps).length*10,15));
+const nextTask=()=>tasks().find(t=>!S.done[t.id]);
+const bar=v=>`<div class="bar" role="progressbar" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100"><i style="width:${v}%"></i></div>`;
+const PAGES=[["dashboard","Dashboard"],["discover","1 · Discover"],["roadmap","2 · Roadmap"],["learn","3 · Learn & Upskill"],["build","4 · Build & Showcase"],["events","5 · Opportunities"],["identity","6 · Professional Identity"],["jobs","7 · Internships & Jobs"],["agent","8 · AI Career Agent"],["profile","Profile & Settings"]];
+const toast=m=>{const t=document.createElement("div");t.textContent=m;t.setAttribute("role","status");t.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ac);padding:10px 18px;border-radius:10px;z-index:9";document.body.append(t);setTimeout(()=>t.remove(),1800)};
+
+function landing(){return `<div class="hero"><p class="tag">AI-powered career platform</p><h1>Your personal <span style="color:var(--ac2)">AI career pilot</span></h1><p class="mu" style="max-width:600px;margin:0 auto 24px">Discover your path, follow a roadmap, learn, build, get noticed and get hired, all guided by one connected AI agent.</p>
+<form id="reg" class="card" style="max-width:380px;margin:auto;text-align:left"><h3>Create your account</h3><label>Name<input name="n" required value="Aarav Reddy"></label><label>Email<input name="e" type="email" required value="aarav@college.edu"></label><label>Password<input name="p" type="password" required minlength="6" value="password1"></label><label>Career goal<select name="g">${names.map(n=>`<option>${n}</option>`).join("")}</select></label>
+<button class="btn" style="width:100%">Sign up / Log in</button><button type="button" class="btn g" style="width:100%;margin-top:8px" data-a="guest">Continue with Google (demo)</button></form></div>
+<div class="grid" style="padding:0 16px 40px">${PAGES.slice(1,9).map(p=>`<div class="card"><h3>${p[1]}</h3><p class="mu">${["Quiz-based career matches","Semester timeline","Tracks and resources","Projects & tracker","Hackathons & events","Resume & intro tools","Listings & mock interviews","Connected chatbot"][PAGES.indexOf(p)-1]}</p></div>`).join("")}</div>`}
+
+const V={
+dashboard(){const g=goal(),n=nextTask(),r=ready();return `<h1>Welcome back, ${esc(S.user.name.split(" ")[0])} 👋</h1><p class="mu">Goal: <b>${g}</b></p>
+<div class="grid"><div class="card"><h3>Career readiness</h3><div style="font-size:38px;font-weight:800">${r}%</div>${bar(r)}</div>
+<div class="card"><h3>Roadmap</h3>${bar(rm())}<p class="mu">${rm()}% complete</p></div>
+<div class="card"><h3>Skills completed</h3>${bar(skp())}<p class="mu">${C[g].sk.filter(s=>S.skills[g+s]).length}/${C[g].sk.length}</p></div>
+<div class="card"><h3>Projects</h3><p class="mu">${S.projects.filter(p=>p.p>=100).length} completed · ${S.projects.length} started</p></div></div>
+<h2 style="margin-top:20px">Daily learning tasks</h2><div class="card">${n?`<p>📘 ${n.txt} (${n.sem})</p><a class="btn s" href="#roadmap">Open roadmap</a>`:"🎉 Roadmap complete!"}<p class="mu">📝 Spend 30 minutes on a coding problem · 🔗 Update one GitHub README</p></div>
+<h2 style="margin-top:20px">Upcoming opportunities</h2><div class="grid">${OPP.filter(o=>o[2]===C[g].dom||o[2]==="Any").slice(0,3).map(o=>`<div class="card"><b>${o[0]}</b><br><span class="tag">${o[1]}</span><span class="tag">Due ${o[4]}</span></div>`).join("")}</div>
+<h2 style="margin-top:20px">Recommended internships</h2><div class="grid">${JOBS.filter(j=>j[4].split(", ").some(s=>C[g].sk.some(k=>k.includes(s)||s.includes(k.split(" ")[0])))).slice(0,3).map(j=>`<div class="card"><b>${j[0]}</b><br><span class="mu">${j[1]} · ${j[2]}</span></div>`).join("")||'<p class="mu">Complete more skills to unlock matches.</p>'}</div>
+<h2 style="margin-top:20px">Explore modules</h2><div class="grid">${PAGES.slice(1,9).map(p=>`<a class="card mod" href="#${p[0]}" style="text-decoration:none;color:inherit">${p[1]}</a>`).join("")}</div>
+<p><a class="btn" href="#agent">💬 Ask your AI Career Agent</a></p>`},
+discover(){const r=S.reg.res;return `<h1>Discover your path</h1><p class="mu">Answer 5 questions to get matched careers.</p>
+<form id="quiz" class="card">${Q.map((q,i)=>`<fieldset style="border:0;padding:0;margin:0 0 12px"><legend><b>${i+1}. ${q[0]}</b></legend>${q[1].map((o,j)=>`<label style="display:block;color:var(--tx)"><input type="radio" name="q${i}" value="${o[1]}" required style="width:auto;margin-right:8px">${o[0]}</label>`).join("")}</fieldset>`).join("")}<button class="btn">Get my matches</button></form>
+${r?`<h2 style="margin-top:20px">Your top matches</h2><div class="grid">${r.map(([n,s],i)=>`<div class="card"><h3>${i+1}. ${n}</h3><p>${C[n].d}</p><p class="mu">Match: ${s}%</p>${bar(s)}<p>${C[n].sk.slice(0,5).map(x=>`<span class="tag">${x}</span>`).join("")}</p><button class="btn s" data-a="goal" data-v="${n}">Set as my goal</button></div>`).join("")}</div><div class="card" style="margin-top:14px"><b>Strengths:</b> logical thinking, curiosity. <b>Improve:</b> communication, public projects, consistent practice.</div>`:""}
+<h2 style="margin-top:20px">All career options</h2><div class="grid">${names.map(n=>`<div class="card"><h3>${n}</h3><p class="mu">${C[n].d}</p>${C[n].sk.map(x=>`<span class="tag">${x}</span>`).join("")}</div>`).join("")}</div>`},
+roadmap(){const t=tasks(),sems=[...new Set(t.map(x=>x.sem))],n=nextTask();return `<h1>Roadmap: ${goal()}</h1>${bar(rm())}<p class="mu">${rm()}% complete</p>
+<div class="card"><b>🤖 AI next step:</b> ${n?`${n.txt}. Block 5 hours this week, then ship a small demo.`:"You’re done! Start applying to internships."}</div>
+<div class="grid" style="margin:14px 0"><div class="card"><b>Short-term (3 months)</b><br>Master the first 3 skills, ship 1 project.</div><div class="card"><b>Long-term (2 years)</b><br>Portfolio with 4 projects, 2 internships, job-ready.</div></div>
+${sems.map(s=>`<h3>${s}</h3><div class="tl">${t.filter(x=>x.sem===s).map(x=>`<label><input type="checkbox" data-a="task" data-v="${x.id}" ${S.done[x.id]?"checked":""}>${S.done[x.id]?"✅":"⏳"} ${x.txt} <span class="tag">${x.wk}</span></label>`).join("")}</div>`).join("")}`},
+learn(){const g=goal(),lv=S.reg.lv||0;return `<h1>Learn & Upskill</h1><div class="row">${LV.map((l,i)=>`<button class="btn s ${i===lv?"":"g"}" data-a="lv" data-v="${i}">${l}</button>`).join("")}</div>
+<div class="card" style="margin:14px 0"><b>🤖 Recommended for you:</b> ${C[g].sk.find(s=>!S.skills[g+s])||"Everything done!"} (${LV[lv]})</div>
+<div class="grid">${C[g].sk.map((s,i)=>{const lvl=Math.min(2,Math.floor(i/3));return lvl===lv||true&&Math.floor(i/3)===lv?`<div class="card"><h3>${s}</h3><span class="tag">${LV[lvl]}</span><p class="mu">Free: <a href="${(RES[s]||["roadmap.sh","https://roadmap.sh"])[1]}" target="_blank" rel="noopener">${(RES[s]||["roadmap.sh guide"])[0]}</a> · <a href="https://www.freecodecamp.org" target="_blank" rel="noopener">freeCodeCamp</a></p><label style="color:var(--tx)"><input type="checkbox" data-a="skill" data-v="${g+s}" ${S.skills[g+s]?"checked":""} style="width:auto"> Mark learned</label></div>`:""}).join("")}</div>
+<h2 style="margin-top:20px">Other domains</h2><div class="grid">${names.filter(n=>n!==g).map(n=>`<div class="card"><b>${n}</b><br>${C[n].sk.slice(0,4).map(x=>`<span class="tag">${x}</span>`).join("")}</div>`).join("")}</div>
+<h2 style="margin-top:20px">Skill quiz</h2><form id="sq" class="card"><b>1. Which HTML tag holds the page’s main content?</b><select name="a"><option>div only</option><option value="ok">main</option><option>head</option></select><b>2. Which stores a never-reassigned value in JS?</b><select name="b"><option>var</option><option value="ok">const</option><option>let</option></select><button class="btn">Check</button></form>`},
+build(){const g=goal();return `<h1>Build & Showcase</h1><h2>AI project ideas for ${g}</h2><div class="grid">${C[g].pr.map((p,i)=>`<div class="card"><h3>${p}</h3><span class="tag">${LV[Math.min(2,Math.floor(i*3/4))]}</span><p class="mu">Steps: plan → design → build core → test → document → deploy.</p><button class="btn s" data-a="addp" data-v="${i}">Start project</button></div>`).join("")}</div>
+<h2 style="margin-top:20px">My projects</h2><div class="grid">${S.projects.map((p,i)=>`<div class="card"><h3>${esc(p.t)}</h3><input type="range" min="0" max="100" step="10" value="${p.p}" data-a="prog" data-v="${i}" aria-label="Progress"> ${bar(p.p)}<p class="mu">${p.p}% ${p.p>=100?"· Showcased ✅":""}</p></div>`).join("")||'<p class="mu">No projects yet.</p>'}</div>
+<form id="np" class="row" style="margin-top:12px"><input name="t" placeholder="Add your own project" required style="flex:1;margin:0"><button class="btn">Add</button></form>
+<h2 style="margin-top:20px">Documentation template</h2><pre class="card" style="white-space:pre-wrap;overflow:auto"># Project Name\n## Problem\n## Solution & Features\n## Tech Stack\n## Setup\n## Screenshots\n## Future Work</pre><p class="mu">GitHub tip: pin your best 4 repos, add a profile README, commit regularly.</p>
+<form id="gh" class="row"><input name="u" placeholder="GitHub username" style="flex:1;margin:0"><button class="btn g">Link GitHub</button></form>`},
+events(){const f=S.reg.f||"All";return `<h1>Opportunities</h1><div class="row">${["All","Hackathon","Competition","Workshop","Webinar","Community","Open Source","Innovation"].map(x=>`<button class="btn s ${f===x?"":"g"}" data-a="flt" data-v="${x}">${x}</button>`).join("")}<label><input type="checkbox" data-a="mine" ${S.reg.m?"checked":""} style="width:auto"> Match my goal</label></div>
+<div class="grid" style="margin-top:14px">${OPP.filter(o=>(f==="All"||o[1]===f)&&(!S.reg.m||o[2]===C[goal()].dom||o[2]==="Any")).map(o=>`<div class="card"><h3>${o[0]}</h3><span class="tag">${o[1]}</span><span class="tag">${o[2]}</span><p class="mu">${o[3]} · Deadline ${o[4]}</p><button class="btn s" data-a="reg" data-v="${esc(o[0])}">${S.apps["ev"+o[0]]?"Registered ✓":"Register"}</button></div>`).join("")}</div>`},
+identity(){const r=S.resume,sc=rscore();return `<h1>Professional Identity</h1><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><form id="rf" class="card"><h3>Resume builder</h3>${[["name","Full name"],["email","Email"],["edu","Education"],["skills","Skills (comma-separated)"],["proj","Projects"],["exp","Experience / achievements"]].map(([k,l])=>`<label>${l}<${k==="proj"||k==="exp"?"textarea rows=3":"input"} name="${k}">${k==="proj"||k==="exp"?esc(r[k])+"</textarea>":""}`.replace("<input name",`<input value="${esc(r[k])}" name`)).join("")}<button class="btn">Save</button></form>
+<div><div class="res"><h2>${esc(r.name||"Your Name")}</h2><p>${esc(r.email)}</p><b>Education</b><p>${esc(r.edu)}</p><b>Skills</b><p>${esc(r.skills)}</p><b>Projects</b><p>${esc(r.proj)}</p><b>Experience</b><p>${esc(r.exp)}</p></div>
+<div class="card" style="margin-top:12px"><h3>AI feedback · ${sc[0]}/100</h3>${bar(sc[0])}<ul>${sc[1].map(x=>`<li>${x}</li>`).join("")}</ul></div></div></div>
+<div class="grid" style="margin-top:14px"><div class="card"><h3>Intro generator</h3><button class="btn s" data-a="intro">Generate</button><p id="intro" class="mu">${esc(S.reg.intro||"")}</p></div>
+<div class="card"><h3>LinkedIn tips</h3><ul><li>Headline: “${goal()} aspirant | Builder”</li><li>Add 3 featured projects</li><li>Ask 2 mentors for recommendations</li></ul></div>
+<div class="card"><h3>GitHub tips</h3><ul><li>Profile README</li><li>Pin top repos</li><li>Clear READMEs with screenshots</li></ul></div></div>`},
+jobs(){const q=S.reg.q||"",lo=S.reg.lo||"";const L=JOBS.filter((j,i)=>(j.join(" ").toLowerCase().includes(q.toLowerCase()))&&(!lo||j[2]===lo));return `<h1>Internships & Jobs</h1><div class="row"><input id="jq" placeholder="Search role / skill" value="${esc(q)}" style="flex:1;margin:0"><select id="jl" style="width:auto;margin:0"><option value="">All locations</option>${["Hyderabad","Remote","Bengaluru","Pune"].map(l=>`<option ${l===lo?"selected":""}>${l}</option>`).join("")}</select></div>
+<div class="grid" style="margin-top:14px">${L.map(j=>{const m=j[4].split(", ").filter(s=>C[goal()].sk.some(k=>k.toLowerCase().includes(s.toLowerCase().split(" ")[0]))).length;return `<div class="card"><h3>${j[0]}</h3><p class="mu">${j[1]} · ${j[2]} · ${j[3]}</p><p>${j[4].split(", ").map(s=>`<span class="tag">${s}</span>`).join("")}</p><p class="mu">Match: ${Math.min(95,40+m*28)}%</p><button class="btn s" data-a="apply" data-v="${esc(j[0]+" @ "+j[1])}">${S.apps[j[0]+" @ "+j[1]]?"Applied ✓":"Apply"}</button></div>`}).join("")||"<p>No results.</p>"}</div>
+<h2 style="margin-top:20px">Application tracker</h2><div class="card">${Object.entries(S.apps).filter(([k])=>!k.startsWith("ev")).map(([k,v])=>`<div class="row sp" style="padding:4px 0"><span>${esc(k)}</span><select data-a="st" data-v="${esc(k)}" style="width:auto;margin:0">${["Applied","Interview","Offer","Rejected"].map(s=>`<option ${s===v?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")||'<span class="mu">Nothing yet.</span>'}</div>
+<h2 style="margin-top:20px">Interview prep</h2><div class="grid">${IQ.map(i=>`<details class="card"><summary><span class="tag">${i[1]}</span>${i[0]}</summary><p class="mu">${i[2]}</p></details>`).join("")}</div>
+<div class="card" style="margin-top:14px"><h3>Mock interview</h3><p id="mq">${esc(S.reg.mq||"Click start to get a question.")}</p><textarea id="ma" rows="3" placeholder="Type your answer"></textarea><button class="btn s" data-a="mock">Next question</button> <button class="btn s g" data-a="mfb">Get feedback</button><p id="mf" class="mu"></p></div>
+<div class="card" style="margin-top:14px"><b>Placement roadmap:</b> Month 1 DSA basics → Month 2 projects → Month 3 aptitude → Month 4 mocks + apply.</div>`},
+agent(){return `<h1>🤖 AI Career Agent</h1><p class="mu">Connected to your roadmap, skills, projects, resume and applications. Try: “what should I learn next?”, “suggest a project”, “review my resume”, “I want to become a Data Scientist”.</p>
+<div class="card"><div class="chat" id="chat">${S.chat.map(m=>`<div class="m ${m.r}">${esc(m.t)}</div>`).join("")||'<div class="m b">Hi! Tell me your goal or ask for your next step.</div>'}</div><form id="cf" class="row" style="margin-top:8px"><input id="ci" placeholder="Ask anything…" style="flex:1;margin:0" autocomplete="off"><button class="btn">Send</button></form></div>
+<div class="row" style="margin-top:10px">${["What should I learn next?","Suggest a project","Any hackathons for me?","Review my resume","Prepare me for interviews","How am I doing?"].map(x=>`<button class="btn s g" data-a="ask" data-v="${x}">${x}</button>`).join("")}</div>`},
+profile(){const u=S.user;return `<h1>Profile & Settings</h1><form id="pf" class="card" style="max-width:420px"><label>Name<input name="n" value="${esc(u.name)}"></label><label>Email<input name="e" value="${esc(u.email)}"></label><label>Career goal<select name="g">${names.map(n=>`<option ${n===u.goal?"selected":""}>${n}</option>`).join("")}</select></label><button class="btn">Save</button> <button type="button" class="btn g" data-a="reset">Reset data</button> <button type="button" class="btn g" data-a="out">Log out</button></form>`}};
+
+function rscore(){const r=S.resume,t=[];let s=0;[["name",10],["email",10],["edu",15],["skills",20],["proj",25],["exp",20]].forEach(([k,w])=>{if(r[k].trim())s+=w;else t.push("Add your "+({edu:"education",skills:"skills",proj:"projects",exp:"experience",name:"name",email:"email"})[k])});
+if(r.skills&&r.skills.split(",").length<5)t.push("List at least 5 relevant skills");if(r.proj&&!/\d/.test(r.proj))t.push("Quantify project impact with numbers");if(!t.length)t.push("Strong resume! Tailor it per job.");return[s,t]}
+
+function agent(q){const l=q.toLowerCase(),g=goal(),n=nextTask(),m=names.find(x=>l.includes(x.toLowerCase().split(" ")[0])&&/(become|want|goal|be a)/.test(l));
+if(m){S.user.goal=m;save();return `Great, goal set to ${m}. I built a new roadmap with ${tasks().length} steps. First: ${nextTask().txt}. Skills: ${C[m].sk.slice(0,4).join(", ")}…`}
+if(/learn|next|roadmap/.test(l))return n?`Your next step as a ${g}: ${n.txt} (${n.sem}). Free resource: roadmap.sh or freeCodeCamp. Roadmap is ${rm()}% done.`:"Roadmap complete! Move to building projects and applying.";
+if(/project/.test(l)){const p=C[g].pr[Math.min(3,Math.floor(skp()/26))];return `Based on your ${skp()}% skills progress, build “${p}”. Open Build & Showcase to start tracking it.`}
+if(/hackathon|event|compet|opportun/.test(l)){const o=OPP.filter(o=>o[2]===C[g].dom||o[2]==="Any").slice(0,3);return "Recommended: "+o.map(x=>`${x[0]} (${x[1]}, due ${x[4]})`).join("; ")}
+if(/resume|cv/.test(l)){const r=rscore();return `Resume score ${r[0]}/100. Top fixes: ${r[1].slice(0,3).join("; ")}.`}
+if(/interview|prep/.test(l))return `For ${g}, practice: ${IQ[1][0]} and ${IQ[2][0]} Also prep the STAR method. Use the mock interview in Internships & Jobs.`;
+if(/intern|job|apply/.test(l)){const j=JOBS.filter(j=>j[4].split(", ").some(s=>C[g].sk.some(k=>k.toLowerCase().includes(s.toLowerCase().split(" ")[0])))).slice(0,3);return j.length?"Try: "+j.map(x=>`${x[0]} at ${x[1]}`).join("; "):"Build a few more skills and I’ll match roles."}
+if(/progress|doing|ready/.test(l))return `Readiness ${ready()}%. Roadmap ${rm()}%, skills ${skp()}%, projects ${prp()}%, ${Object.keys(S.apps).length} applications/registrations. ${rm()<50?"Focus on finishing your roadmap tasks.":"Time to showcase projects and apply."}`;
+return `I can help with your ${g} journey: next learning step, projects, events, resume review, interviews and progress. What would you like?`}
+
+function render(){const root=$("#root");if(!S.user){root.innerHTML=landing();return}
+const p=(location.hash.slice(1)||"dashboard");const pg=V[p]?p:"dashboard";
+root.innerHTML=`<div class="app"><nav aria-label="Main"><div class="logo">✈ CareerPilot AI</div>${PAGES.map(x=>`<a href="#${x[0]}" class="${x[0]===pg?"on":""}">${x[1]}</a>`).join("")}</nav><main id="mn">${V[pg]()}</main></div>`;
+const c=$("#chat");if(c)c.scrollTop=c.scrollHeight}
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
+if(f.id==="reg"){S.user={name:d.n,email:d.e,goal:d.g};S.resume.name=d.n;S.resume.email=d.e;save();location.hash="dashboard";render()}
+else if(f.id==="quiz"){const sc=names.map(()=>0);Q.forEach((q,i)=>sc[+d["q"+i]]+=1);S.reg.res=names.map((n,i)=>[n,Math.min(98,45+sc[i]*20)]).sort((a,b)=>b[1]-a[1]).slice(0,3);save();render()}
+else if(f.id==="sq"){toast((d.a==="ok"&&d.b==="ok")?"Perfect 2/2 🎉":"Score "+((d.a==="ok")+(d.b==="ok"))+"/2, review the basics")}
+else if(f.id==="np"){S.projects.push({t:d.t,p:0});save();render()}
+else if(f.id==="gh"){toast(d.u?"Linked github.com/"+d.u:"Enter a username")}
+else if(f.id==="rf"){Object.assign(S.resume,d);save();render();toast("Resume saved")}
+else if(f.id==="cf"){const v=$("#ci").value.trim();if(!v)return;S.chat.push({r:"u",t:v});S.chat.push({r:"b",t:agent(v)});save();render()}
+else if(f.id==="pf"){S.user={name:d.n,email:d.e,goal:d.g};save();render();toast("Saved")}});
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.tagName==="INPUT"||b.tagName==="SELECT")return;const a=b.dataset.a,v=b.dataset.v;
+if(a==="guest"){S.user={name:"Guest Student",email:"guest@demo.com",goal:"Full Stack Developer"};save();location.hash="dashboard";render()}
+else if(a==="goal"){S.user.goal=v;save();location.hash="roadmap"}
+else if(a==="lv"){S.reg.lv=+v;render()}
+else if(a==="addp"){S.projects.push({t:C[goal()].pr[+v],p:0});save();toast("Project added");render()}
+else if(a==="flt"){S.reg.f=v;render()}
+else if(a==="reg"){S.apps["ev"+v]="Registered";save();render()}
+else if(a==="apply"){S.apps[v]="Applied";save();render()}
+else if(a==="intro"){const r=S.resume;S.reg.intro=`Hi, I’m ${S.user.name}, a student aspiring to be a ${goal()}. I’m skilled in ${(r.skills||C[goal()].sk.slice(0,3).join(", "))} and love building projects that solve real problems. I’m looking for an internship to learn and contribute.`;save();render()}
+else if(a==="mock"){S.reg.mq=IQ[Math.floor(Math.random()*IQ.length)][0];save();render()}
+else if(a==="mfb"){const t=$("#ma").value.trim().split(/\s+/).length;$("#mf").textContent=t<25?"Too short: aim for 40+ words with a concrete example.":"Good length. Add a measurable result and close with what you learned."}
+else if(a==="ask"){S.chat.push({r:"u",t:v},{r:"b",t:agent(v)});save();render()}
+else if(a==="reset"){if(confirm("Erase all data?")){S={...DEF};save();location.hash="";render()}}
+else if(a==="out"){S.user=null;save();render()}});
+
+document.addEventListener("change",e=>{const t=e.target,a=t.dataset.a,v=t.dataset.v;
+if(a==="task"){S.done[v]=t.checked;save();render()}
+else if(a==="skill"){S.skills[v]=t.checked;save();render()}
+else if(a==="prog"){S.projects[+v].p=+t.value;save();render()}
+else if(a==="mine"){S.reg.m=t.checked;render()}
+else if(a==="st"){S.apps[v]=t.value;save()}
+else if(t.id==="jl"){S.reg.lo=t.value;render()}});
+document.addEventListener("input",e=>{if(e.target.id==="jq"){S.reg.q=e.target.value;const p=e.target.selectionStart;render();const i=$("#jq");i.focus();i.setSelectionRange(p,p)}});
+render();
+</script></body></html>
